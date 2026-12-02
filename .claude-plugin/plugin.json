@@ -22,15 +22,97 @@
       "description": "Goes with the username; create it under HackerOne Settings > API Token. Kept in secure storage. Leave blank if you don't need it.",
       "sensitive": true,
       "required": false
+    },
+    "banxico_token": {
+      "type": "string",
+      "title": "Token de Banxico SIE (opcional)",
+      "description": "Para banxico_tipo_cambio. Se obtiene gratis en el portal del SIE de Banco de Mexico.",
+      "sensitive": true,
+      "required": false
+    },
+    "inegi_token": {
+      "type": "string",
+      "title": "Token de INEGI (opcional)",
+      "description": "Para inegi_indicador. Se obtiene gratis en el portal de desarrolladores de INEGI.",
+      "sensitive": true,
+      "required": false
+    },
+    "opensanctions_api_key": {
+      "type": "string",
+      "title": "Clave de OpenSanctions (opcional)",
+      "description": "Para la herramienta sanciones.",
+      "sensitive": true,
+      "required": false
+    },
+    "virustotal_api_key": {
+      "type": "string",
+      "title": "Clave de VirusTotal (opcional)",
+      "description": "Para revisar URLs y hashes; nunca sube archivos.",
+      "sensitive": true,
+      "required": false
+    },
+    "urlscan_api_key": {
+      "type": "string",
+      "title": "Clave de URLScan.io (opcional)",
+      "description": "Para urlscan_buscar.",
+      "sensitive": true,
+      "required": false
+    },
+    "ip2whois_api_key": {
+      "type": "string",
+      "title": "Clave de IP2WHOIS (opcional)",
+      "description": "Para ip2whois. Sin ella se usa whois por RDAP.",
+      "sensitive": true,
+      "required": false
+    },
+    "ocrspace_api_key": {
+      "type": "string",
+      "title": "Clave de OCR.Space (opcional)",
+      "description": "Solo se usa si autoriza el envio externo; el OCR es local por defecto.",
+      "sensitive": true,
+      "required": false
+    },
+    "libretranslate_api_key": {
+      "type": "string",
+      "title": "Clave de LibreTranslate (opcional)",
+      "description": "Para traducir con libretranslate.com.",
+      "sensitive": true,
+      "required": false
+    },
+    "libretranslate_url": {
+      "type": "string",
+      "title": "URL de LibreTranslate propio (opcional)",
+      "description": "Servidor LibreTranslate propio, por ejemplo http://localhost:5000.",
+      "sensitive": false,
+      "required": false
     }
   },
   "mcpServers": {
     "hackerone": {
       "command": "python3",
-      "args": ["${CLAUDE_PLUGIN_ROOT}/mcp/hackerone/server.py"],
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/mcp/hackerone/server.py"
+      ],
       "env": {
         "HACKERONE_API_USERNAME": "${user_config.hackerone_api_username}",
         "HACKERONE_API_TOKEN": "${user_config.hackerone_api_token}"
+      }
+    },
+    "apisjuridicas": {
+      "command": "python3",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/mcp/apisjuridicas/server.py"
+      ],
+      "env": {
+        "BANXICO_TOKEN": "${user_config.banxico_token}",
+        "INEGI_TOKEN": "${user_config.inegi_token}",
+        "OPENSANCTIONS_API_KEY": "${user_config.opensanctions_api_key}",
+        "VIRUSTOTAL_API_KEY": "${user_config.virustotal_api_key}",
+        "URLSCAN_API_KEY": "${user_config.urlscan_api_key}",
+        "IP2WHOIS_API_KEY": "${user_config.ip2whois_api_key}",
+        "OCRSPACE_API_KEY": "${user_config.ocrspace_api_key}",
+        "LIBRETRANSLATE_API_KEY": "${user_config.libretranslate_api_key}",
+        "LIBRETRANSLATE_URL": "${user_config.libretranslate_url}"
       }
     }
   }
